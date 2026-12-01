@@ -38,7 +38,7 @@ export function drawTopBar(ctx, ledger, ship, viewW) {
 export function drawCrewCargoPanel(ctx, ledger, ship, viewW, viewH) {
   const x = viewW - PANEL_W - 12;
   const y = 56;
-  const h = 238;
+  const h = 260;
   ctx.fillStyle = 'rgba(20, 32, 40, 0.82)';
   ctx.strokeStyle = '#d9a441';
   ctx.lineWidth = 1.5;
@@ -75,6 +75,11 @@ export function drawCrewCargoPanel(ctx, ledger, ship, viewW, viewH) {
     ctx.textAlign = 'left';
     row += 22;
   }
+  // How long the rum lasts: the crew drinks its share every day, or deserts.
+  const dailyRum = Math.ceil(ledger.crew / 6);
+  const rumDays = dailyRum > 0 ? Math.floor((ledger.cargo.rum || 0) / dailyRum) : 0;
+  ctx.fillStyle = rumDays > 0 ? '#f3e6c8' : '#e74c3c';
+  ctx.fillText(`Rum feeds the crew ${rumDays} more day${rumDays === 1 ? '' : 's'}`, x + 14, row);
   ctx.fillStyle = 'rgba(243, 230, 200, 0.75)';
   ctx.font = 'italic 12px Georgia, serif';
   ctx.fillText('Cargo slows the hull.', x + 14, y + h - 26);

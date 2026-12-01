@@ -23,6 +23,14 @@ export function makeShip(x, y, heading) {
   };
 }
 
+// The swell breathes under the hull: a gentle sideways push that is felt,
+// never fought — it rolls the ship a little without ever taking the wheel.
+export function applySwellDrift(ship, dt) {
+  const push = Math.sin(ship.bobPhase * 0.9) * 4;
+  ship.x += Math.cos(ship.heading + Math.PI / 2) * push * dt;
+  ship.y += Math.sin(ship.heading + Math.PI / 2) * push * dt;
+}
+
 // Steer + trim. turn: -1 port, 0 none, +1 starboard. trim: -1 shorten sail,
 // +1 more canvas. The helm answers at once; the hull follows at its pace.
 export function updateShip(ship, wind, input, dt) {
@@ -31,6 +39,7 @@ export function updateShip(ship, wind, input, dt) {
   // ship.speedFactor (1 = light, less when laden). Default 1.
   const factor = ship.speedFactor ?? 1;
   const target = 96 * eff * ship.sail * factor * (windSpeed(wind) / 9);
+  // Way, not teleport: speed eases toward its target so the helm has weight.
   ship.speed += (target - ship.speed) * Math.min(1, dt * 1.4);
 
   // Helm: turn rate grows with way (a still ship barely answers the helm).
@@ -51,6 +60,7 @@ export function updateShip(ship, wind, input, dt) {
 
   ship.x += Math.cos(ship.heading) * ship.speed * dt;
   ship.y += Math.sin(ship.heading) * ship.speed * dt;
+  applySwellDrift(ship, dt);
   ship.heel += ((turn * way * 0.12 + (eff < 0.5 ? 0.05 : 0)) - ship.heel) * Math.min(1, dt * 3);
   ship.bobPhase += dt * 1.6;
   if (ship.flash > 0) ship.flash -= dt;
