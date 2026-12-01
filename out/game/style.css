@@ -1,0 +1,34 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0d1b26;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#sea {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+#hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  font: 13px/1.4 Georgia, "Times New Roman", serif;
+  color: #f3e6c8;
+  background: rgba(13, 27, 38, 0.55);
+  padding: 5px 14px;
+  border-radius: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}

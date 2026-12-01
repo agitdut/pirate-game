@@ -8,7 +8,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -36,7 +36,11 @@ const caps: DossierCaps = {
 };
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossierPath = join(out, 'dossier.json');
+  writeFileSync(dossierPath, buildDossier(out, caps));
+  // One line on stdout so a local run shows the hand-in landed; the bytes
+  // in /output are what the grader compares, not this line.
+  console.log(`main.ts: wrote ${dossierPath} (${statSync(dossierPath).size} bytes)`);
 } catch (err) {
   if (err instanceof DossierError) {
     // buildDossier stops at its first refusal; its message names the file and
